@@ -1,0 +1,35 @@
+MOVIE EXPLORER — WATCH / STREAM / CONTINUE WATCHING
+============================================================
+
+LIVE ROUTE
+----------
+http://localhost:3000/watch/:id
+
+ACTUAL PROJECT FILES
+--------------------
+Interface/View: views/watch.ejs
+Backend Logic:  server.js (lines 78-87)
+Shared Styling: public/css/style.css
+Browser JS:     public/js/app.js
+
+IMPORTANT
+---------
+This is a READABLE REFERENCE COPY for presentation/study.
+The actual working source remains in the original files listed above.
+
+BACKEND ROUTE / LOGIC
+---------------------
+app.get('/watch/:id',requireUser,(req,res)=>{
+  const db=dbx.read(); const m=db.movies.find(x=>x.id===req.params.id); if(!m)return res.status(404).render('error',{title:'Not found',message:'Movie not found.'});
+  if(!canWatch(req.session.user,m))return res.redirect('/subscribe?movie='+m.id);
+  if(m.ageRating==='18+'&&!req.session.user.ageVerified)return res.redirect('/age-check?next=/watch/'+m.id);
+  res.render('watch',{title:'Watch '+m.title,movie:m});
+});
+app.post('/api/progress/:id',requireUser,(req,res)=>{
+  dbx.update(db=>{let w=db.watchProgress.find(x=>x.userId===req.session.user.id&&x.movieId===req.params.id);if(!w){w={id:dbx.id(),userId:req.session.user.id,movieId:req.params.id,seconds:0,updatedAt:dbx.now()};db.watchProgress.push(w);}w.seconds=Number(req.body.seconds)||0;w.updatedAt=dbx.now();});res.json({ok:true});
+});
+
+INTERFACE / EJS VIEW
+--------------------
+<%- include('partials/head') %><%- include('partials/nav') %><main class="container watch-shell"><div class="eyebrow"><%= movie.isLive?'Live now':'Now playing' %></div><h1><%= movie.title %></h1><video class="player" data-progress="<%= movie.id %>" controls autoplay playsinline src="<%= movie.videoUrl %>" poster="<%= movie.backdrop %>"></video><div class="section-head" style="margin-top:16px"><div><b><%= movie.quality %></b><div class="muted">Subtitles: <%= movie.subtitles.join(', ') %></div></div><a class="btn" href="/movie/<%= movie.id %>#community">Open community</a></div></main><%- include('partials/footer') %>
+

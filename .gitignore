@@ -1,0 +1,8 @@
+node_modules/
+.env
+data/db.json
+public/uploads/*
+!public/uploads/.gitkeep
+tools/cloudflared.exe
+.DS_Store
+npm-debug.log*

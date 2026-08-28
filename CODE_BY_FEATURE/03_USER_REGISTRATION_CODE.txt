@@ -1,0 +1,33 @@
+MOVIE EXPLORER — USER REGISTRATION
+============================================================
+
+LIVE ROUTE
+----------
+http://localhost:3000/signup
+
+ACTUAL PROJECT FILES
+--------------------
+Interface/View: views/auth/signup.ejs
+Backend Logic:  server.js (lines 88-94)
+Shared Styling: public/css/style.css
+Browser JS:     public/js/app.js
+
+IMPORTANT
+---------
+This is a READABLE REFERENCE COPY for presentation/study.
+The actual working source remains in the original files listed above.
+
+BACKEND ROUTE / LOGIC
+---------------------
+app.get('/signup',(req,res)=>res.render('auth/signup',{title:'Create account'}));
+app.post('/signup',async(req,res)=>{
+  const {name,email,password}=req.body; if(!/@gmail\.com$/i.test(email||'')){flash(req,'error','Please register with a Gmail address.');return res.redirect('/signup');}
+  const db=dbx.read(); if(db.users.some(u=>u.email===email.toLowerCase())){flash(req,'error','Account already exists.');return res.redirect('/login');}
+  const user={id:dbx.id(),name:sanitizeHtml(name)||'Movie Fan',email:email.toLowerCase(),passwordHash:bcrypt.hashSync(password,10),role:'user',ageVerified:false,subscription:'free',createdAt:dbx.now()};
+  db.users.push(user); dbx.write(db); req.session.user={id:user.id,name:user.name,email:user.email,role:user.role,ageVerified:false,subscription:'free'}; res.redirect('/');
+});
+
+INTERFACE / EJS VIEW
+--------------------
+<%- include('../partials/head') %><%- include('../partials/nav') %><main class="auth"><form class="auth-card form" method="post"><div class="eyebrow">New account</div><h1>Join Movie Explorer</h1><label>Name<input class="input" name="name" required></label><label>Gmail<input class="input" name="email" type="email" placeholder="you@gmail.com" required></label><label>Password<input class="input" name="password" type="password" minlength="8" required></label><button class="btn primary">Create account</button><p class="muted">Already registered? <a href="/login">Log in</a></p></form></main><%- include('../partials/footer') %>
+

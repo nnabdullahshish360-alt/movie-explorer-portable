@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movie Explorer - Code Map</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#0c0f14;color:#fff}main{padding:28px max(20px,4vw)}h1{margin-top:0}
+p{color:#b9c2cf;line-height:1.55}table{width:100%;border-collapse:collapse;background:#151a22}
+th,td{border:1px solid #303846;padding:11px;text-align:left;vertical-align:top}th{background:#202733}
+a{color:#8ed0ff}code{color:#b9e4ff}.top{display:inline-block;margin-bottom:18px;color:#111;background:#fff;padding:10px 14px;border-radius:9px;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body><main>
+<a class="top" href="../00_START_HERE.html">← Back to Project Index</a>
+<h1>Movie Explorer — Which Code Is Used for Which Portion?</h1>
+<p>Every feature below has its own clearly named reference file. Open the file to see the exact backend route code and the exact EJS view used by that portion.</p>
+<table>
+<thead><tr><th>Feature</th><th>Route</th><th>Open Code Reference</th><th>Actual View</th><th>Backend</th></tr></thead>
+<tbody><tr><td>Home Page</td><td><code>/</code></td><td><a href='01_HOME_PAGE_CODE.txt'>01_HOME_PAGE_CODE.txt</a></td><td><code>views/home.ejs</code></td><td>server.js lines 51-58</td></tr>
+<tr><td>Browse / Search / Filter</td><td><code>/browse</code></td><td><a href='02_BROWSE_SEARCH_FILTER_CODE.txt'>02_BROWSE_SEARCH_FILTER_CODE.txt</a></td><td><code>views/browse.ejs</code></td><td>server.js lines 59-68</td></tr>
+<tr><td>User Registration</td><td><code>/signup</code></td><td><a href='03_USER_REGISTRATION_CODE.txt'>03_USER_REGISTRATION_CODE.txt</a></td><td><code>views/auth/signup.ejs</code></td><td>server.js lines 88-94</td></tr>
+<tr><td>User Login</td><td><code>/login</code></td><td><a href='04_USER_LOGIN_CODE.txt'>04_USER_LOGIN_CODE.txt</a></td><td><code>views/auth/login.ejs</code></td><td>server.js lines 95-100</td></tr>
+<tr><td>Admin Login</td><td><code>/admin/login</code></td><td><a href='05_ADMIN_LOGIN_CODE.txt'>05_ADMIN_LOGIN_CODE.txt</a></td><td><code>views/auth/admin-login.ejs</code></td><td>server.js lines 101-106</td></tr>
+<tr><td>Password Reset / Gmail OTP</td><td><code>/forgot-password</code></td><td><a href='06_PASSWORD_RESET_GMAIL_OTP_CODE.txt'>06_PASSWORD_RESET_GMAIL_OTP_CODE.txt</a></td><td><code>views/auth/forgot.ejs</code></td><td>server.js lines 109-123</td></tr>
+<tr><td>Movie Details</td><td><code>/movie/:id</code></td><td><a href='07_MOVIE_DETAILS_CODE.txt'>07_MOVIE_DETAILS_CODE.txt</a></td><td><code>views/movie.ejs</code></td><td>server.js lines 69-77</td></tr>
+<tr><td>Watch / Stream / Continue Watching</td><td><code>/watch/:id</code></td><td><a href='08_WATCH_STREAM_PROGRESS_CODE.txt'>08_WATCH_STREAM_PROGRESS_CODE.txt</a></td><td><code>views/watch.ejs</code></td><td>server.js lines 78-87</td></tr>
+<tr><td>18+ Age Verification</td><td><code>/age-check</code></td><td><a href='09_AGE_18_VERIFICATION_CODE.txt'>09_AGE_18_VERIFICATION_CODE.txt</a></td><td><code>views/age-check.ejs</code></td><td>server.js lines 124-126</td></tr>
+<tr><td>Comments / Ratings / Favourites / Cart</td><td><code>/movie/:id</code></td><td><a href='10_COMMENTS_RATINGS_FAVORITES_CART_CODE.txt'>10_COMMENTS_RATINGS_FAVORITES_CART_CODE.txt</a></td><td><code>views/movie.ejs</code></td><td>server.js lines 127-130</td></tr>
+<tr><td>User Library</td><td><code>/library</code></td><td><a href='11_USER_LIBRARY_CODE.txt'>11_USER_LIBRARY_CODE.txt</a></td><td><code>views/library.ejs</code></td><td>server.js lines 131-132</td></tr>
+<tr><td>Subscription</td><td><code>/subscribe</code></td><td><a href='12_SUBSCRIPTION_CODE.txt'>12_SUBSCRIPTION_CODE.txt</a></td><td><code>views/subscribe.ejs</code></td><td>server.js lines 133-135</td></tr>
+<tr><td>Cinema Tickets</td><td><code>/tickets</code></td><td><a href='13_CINEMA_TICKETS_CODE.txt'>13_CINEMA_TICKETS_CODE.txt</a></td><td><code>views/tickets.ejs</code></td><td>server.js lines 136-137</td></tr>
+<tr><td>Movie Download</td><td><code>/download/:id</code></td><td><a href='14_DOWNLOAD_CODE.txt'>14_DOWNLOAD_CODE.txt</a></td><td><code>views/movie.ejs</code></td><td>server.js lines 138-139</td></tr>
+<tr><td>Surprise Me</td><td><code>/surprise</code></td><td><a href='15_SURPRISE_ME_CODE.txt'>15_SURPRISE_ME_CODE.txt</a></td><td><code>views/movie.ejs</code></td><td>server.js lines 140-141</td></tr>
+<tr><td>Admin Dashboard</td><td><code>/admin</code></td><td><a href='16_ADMIN_DASHBOARD_CODE.txt'>16_ADMIN_DASHBOARD_CODE.txt</a></td><td><code>views/admin/dashboard.ejs</code></td><td>server.js lines 142-142</td></tr>
+<tr><td>Admin Add / Edit / Delete Movies + Showtimes</td><td><code>/admin/movies/new</code></td><td><a href='17_ADMIN_ADD_EDIT_DELETE_MOVIES_CODE.txt'>17_ADMIN_ADD_EDIT_DELETE_MOVIES_CODE.txt</a></td><td><code>views/admin/movie-form.ejs</code></td><td>server.js lines 143-150</td></tr></tbody>
+</table>
+</main></body></html>

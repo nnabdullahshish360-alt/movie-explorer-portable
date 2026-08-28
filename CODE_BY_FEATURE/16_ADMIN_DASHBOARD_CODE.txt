@@ -1,0 +1,27 @@
+MOVIE EXPLORER — ADMIN DASHBOARD
+============================================================
+
+LIVE ROUTE
+----------
+http://localhost:3000/admin
+
+ACTUAL PROJECT FILES
+--------------------
+Interface/View: views/admin/dashboard.ejs
+Backend Logic:  server.js (lines 142-142)
+Shared Styling: public/css/style.css
+Browser JS:     public/js/app.js
+
+IMPORTANT
+---------
+This is a READABLE REFERENCE COPY for presentation/study.
+The actual working source remains in the original files listed above.
+
+BACKEND ROUTE / LOGIC
+---------------------
+app.get('/admin',requireAdmin,(req,res)=>{const db=dbx.read();res.render('admin/dashboard',{title:'Admin dashboard',db});});
+
+INTERFACE / EJS VIEW
+--------------------
+<%- include('../partials/head') %><%- include('../partials/nav') %><main class="container section"><div class="section-head"><div><div class="eyebrow">Control room</div><h1>Admin dashboard</h1></div><a class="btn primary" href="/admin/movies/new">+ Add movie</a></div><div class="stats"><div class="stat">Movies<b><%=db.movies.length%></b></div><div class="stat">Users<b><%=db.users.filter(x=>x.role==='user').length%></b></div><div class="stat">Comments<b><%=db.comments.length%></b></div><div class="stat">Tickets<b><%=db.tickets.length%></b></div></div><div class="admin-grid section"><section class="panel"><div class="section-head"><h2>Catalog</h2></div><div class="table-wrap"><table class="table"><thead><tr><th>Movie</th><th>Rights</th><th>Rating</th><th>Actions</th></tr></thead><tbody><%db.movies.forEach(m=>{%><tr><td><div style="display:flex;gap:10px;align-items:center"><img class="thumb" src="<%=m.poster%>"><div><b><%=m.title%></b><div class="muted"><%=m.language%> · <%=m.quality%> · <%=m.ageRating%></div></div></div></td><td><%=m.premium?'Premium':'Free'%><br><span class="muted"><%=m.downloadable?'Download licensed':'No download'%></span></td><td>★ <%=m.worldwideRating%></td><td><div class="actions"><a class="btn small" href="/admin/movies/<%=m.id%>/edit">Edit</a><form action="/admin/movies/<%=m.id%>/delete" method="post" onsubmit="return confirm('Delete this movie?')"><button class="btn danger small">Delete</button></form></div></td></tr><%})%></tbody></table></div></section><aside class="panel"><h2>Add cinema showtime</h2><form class="form" method="post" action="/admin/showtimes"><label>Movie<select class="input" name="movieId"><%db.movies.forEach(m=>{%><option value="<%=m.id%>"><%=m.title%></option><%})%></select></label><label>Cinema<input class="input" name="cinema" required placeholder="Star Cineplex"></label><label>Location<input class="input" name="location" required placeholder="Dhaka"></label><label>Starts<input class="input" name="startsAt" type="datetime-local" required></label><label>Ticket price (৳)<input class="input" name="price" type="number" min="0" required></label><button class="btn primary">Add showtime</button></form></aside></div></main><%- include('../partials/footer') %>
+

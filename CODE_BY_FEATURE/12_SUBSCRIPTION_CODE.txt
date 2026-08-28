@@ -1,0 +1,28 @@
+MOVIE EXPLORER — SUBSCRIPTION
+============================================================
+
+LIVE ROUTE
+----------
+http://localhost:3000/subscribe
+
+ACTUAL PROJECT FILES
+--------------------
+Interface/View: views/subscribe.ejs
+Backend Logic:  server.js (lines 133-135)
+Shared Styling: public/css/style.css
+Browser JS:     public/js/app.js
+
+IMPORTANT
+---------
+This is a READABLE REFERENCE COPY for presentation/study.
+The actual working source remains in the original files listed above.
+
+BACKEND ROUTE / LOGIC
+---------------------
+app.get('/subscribe',requireUser,(req,res)=>res.render('subscribe',{title:'Subscription'}));
+app.post('/subscribe',requireUser,(req,res)=>{const plan=['free','premium','ultimate'].includes(req.body.plan)?req.body.plan:'free';dbx.update(db=>{const u=db.users.find(x=>x.id===req.session.user.id);u.subscription=plan;db.subscriptions.push({id:dbx.id(),userId:u.id,plan,status:'demo-paid',createdAt:dbx.now()});});req.session.user.subscription=plan;flash(req,'success',`Subscription changed to ${plan}. Demo checkout completed.`);res.redirect('/library');});
+
+INTERFACE / EJS VIEW
+--------------------
+<%- include('partials/head') %><%- include('partials/nav') %><main class="container section"><div class="eyebrow">Plans</div><h1>Choose your experience</h1><p class="muted">This project uses demo checkout. Connect Stripe/SSLCommerz before real payments.</p><div class="plans section"><%[['free','Free','৳0','Browse, comments, ratings, free titles'],['premium','Premium','৳399/mo','Premium movies, live premieres, HD/4K'],['ultimate','Ultimate','৳699/mo','Everything in Premium + licensed downloads']].forEach(p=>{%><form class="panel" method="post" action="/subscribe"><div class="eyebrow"><%=p[0]%></div><h2><%=p[1]%></h2><div class="price"><%=p[2]%></div><p class="muted"><%=p[3]%></p><input type="hidden" name="plan" value="<%=p[0]%>"><button class="btn primary">Choose <%=p[1]%></button></form><%})%></div></main><%- include('partials/footer') %>
+

@@ -1,0 +1,113 @@
+MOVIE EXPLORER — MASTER CODE MAP
+=================================================================
+
+Home Page
+  Live route: /
+  Code reference: CODE_BY_FEATURE/01_HOME_PAGE_CODE.txt
+  Interface source: views/home.ejs
+  Backend source: server.js lines 51-58
+
+Browse / Search / Filter
+  Live route: /browse
+  Code reference: CODE_BY_FEATURE/02_BROWSE_SEARCH_FILTER_CODE.txt
+  Interface source: views/browse.ejs
+  Backend source: server.js lines 59-68
+
+User Registration
+  Live route: /signup
+  Code reference: CODE_BY_FEATURE/03_USER_REGISTRATION_CODE.txt
+  Interface source: views/auth/signup.ejs
+  Backend source: server.js lines 88-94
+
+User Login
+  Live route: /login
+  Code reference: CODE_BY_FEATURE/04_USER_LOGIN_CODE.txt
+  Interface source: views/auth/login.ejs
+  Backend source: server.js lines 95-100
+
+Admin Login
+  Live route: /admin/login
+  Code reference: CODE_BY_FEATURE/05_ADMIN_LOGIN_CODE.txt
+  Interface source: views/auth/admin-login.ejs
+  Backend source: server.js lines 101-106
+
+Password Reset / Gmail OTP
+  Live route: /forgot-password
+  Code reference: CODE_BY_FEATURE/06_PASSWORD_RESET_GMAIL_OTP_CODE.txt
+  Interface source: views/auth/forgot.ejs
+  Backend source: server.js lines 109-123
+
+Movie Details
+  Live route: /movie/:id
+  Code reference: CODE_BY_FEATURE/07_MOVIE_DETAILS_CODE.txt
+  Interface source: views/movie.ejs
+  Backend source: server.js lines 69-77
+
+Watch / Stream / Continue Watching
+  Live route: /watch/:id
+  Code reference: CODE_BY_FEATURE/08_WATCH_STREAM_PROGRESS_CODE.txt
+  Interface source: views/watch.ejs
+  Backend source: server.js lines 78-87
+
+18+ Age Verification
+  Live route: /age-check
+  Code reference: CODE_BY_FEATURE/09_AGE_18_VERIFICATION_CODE.txt
+  Interface source: views/age-check.ejs
+  Backend source: server.js lines 124-126
+
+Comments / Ratings / Favourites / Cart
+  Live route: /movie/:id
+  Code reference: CODE_BY_FEATURE/10_COMMENTS_RATINGS_FAVORITES_CART_CODE.txt
+  Interface source: views/movie.ejs
+  Backend source: server.js lines 127-130
+
+User Library
+  Live route: /library
+  Code reference: CODE_BY_FEATURE/11_USER_LIBRARY_CODE.txt
+  Interface source: views/library.ejs
+  Backend source: server.js lines 131-132
+
+Subscription
+  Live route: /subscribe
+  Code reference: CODE_BY_FEATURE/12_SUBSCRIPTION_CODE.txt
+  Interface source: views/subscribe.ejs
+  Backend source: server.js lines 133-135
+
+Cinema Tickets
+  Live route: /tickets
+  Code reference: CODE_BY_FEATURE/13_CINEMA_TICKETS_CODE.txt
+  Interface source: views/tickets.ejs
+  Backend source: server.js lines 136-137
+
+Movie Download
+  Live route: /download/:id
+  Code reference: CODE_BY_FEATURE/14_DOWNLOAD_CODE.txt
+  Interface source: views/movie.ejs
+  Backend source: server.js lines 138-139
+
+Surprise Me
+  Live route: /surprise
+  Code reference: CODE_BY_FEATURE/15_SURPRISE_ME_CODE.txt
+  Interface source: views/movie.ejs
+  Backend source: server.js lines 140-141
+
+Admin Dashboard
+  Live route: /admin
+  Code reference: CODE_BY_FEATURE/16_ADMIN_DASHBOARD_CODE.txt
+  Interface source: views/admin/dashboard.ejs
+  Backend source: server.js lines 142-142
+
+Admin Add / Edit / Delete Movies + Showtimes
+  Live route: /admin/movies/new
+  Code reference: CODE_BY_FEATURE/17_ADMIN_ADD_EDIT_DELETE_MOVIES_CODE.txt
+  Interface source: views/admin/movie-form.ejs
+  Backend source: server.js lines 143-150
+
+SYSTEM FILES
+------------
+Database / seeded movies: lib/db.js
+Gmail OTP mailer: services/mailer.js
+User/Admin access control: middleware/auth.js
+CSS design: public/css/style.css
+Frontend JavaScript: public/js/app.js
+Cloudflare public launcher: scripts/start-public.js

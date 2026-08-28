@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movie Explorer - Project Portions</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#0b0e13;color:white}
+header{padding:38px max(24px,5vw);background:linear-gradient(135deg,#151b25,#0b0e13);border-bottom:1px solid #252d39}
+h1{font-size:34px;margin:0 0 8px}header p{color:#b7c0cc;max-width:850px;line-height:1.55}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{padding:12px 18px;border-radius:10px;background:white;color:#111;text-decoration:none;font-weight:700}
+.btn2{padding:12px 18px;border-radius:10px;border:1px solid #394555;color:white;text-decoration:none}
+main{padding:28px max(24px,5vw) 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}
+.card{background:#141922;border:1px solid #27303d;border-radius:14px;padding:18px;text-decoration:none;color:white;display:flex;flex-direction:column;gap:9px;min-height:135px}
+.card:hover{border-color:#6f8299;transform:translateY(-2px)}.card span{color:#aeb8c5;font-size:14px;line-height:1.4}code{color:#7dc8ff}
+.notice{background:#161c25;border:1px solid #303a48;border-radius:12px;padding:16px;margin-bottom:20px;color:#c7d0da}
+</style>
+</head>
+<body>
+<header>
+<h1>Movie Explorer — Direct Project Access</h1>
+<p>Open this file directly from File Explorer. Each card opens that exact Movie Explorer section on <b>localhost:3000</b>. The project source itself has not been restructured; the added files are presentation/navigation helpers.</p>
+<div class="actions">
+<a class="btn" href="PROJECT_PORTIONS/00_FULL_PROJECT.html">Open Full Project</a>
+<a class="btn2" href="CODE_BY_FEATURE/00_CODE_MAP.html">See Which Code Belongs to Which Feature</a>
+</div>
+</header>
+<main>
+<div class="notice"><b>Before opening live sections:</b> double-click <code>OPEN_FULL_PROJECT_WINDOWS.bat</code> once. After the server is running, you can directly double-click any HTML file in <code>PROJECT_PORTIONS</code>.</div>
+<div class="grid">
+
+    <a class="card" href="PROJECT_PORTIONS/00_FULL_PROJECT.html">
+      <strong>Full Movie Explorer</strong>
+      <span>Main website/home page.</span>
+      <code>/</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/01_HOME_PAGE.html">
+      <strong>Home Page</strong>
+      <span>Featured, latest and movie discovery interface.</span>
+      <code>/</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/02_BROWSE_SEARCH_FILTER.html">
+      <strong>Browse / Search / Filter</strong>
+      <span>Search by title and filter/sort movies.</span>
+      <code>/browse</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/03_USER_REGISTRATION.html">
+      <strong>User Registration</strong>
+      <span>Gmail registration and account creation.</span>
+      <code>/signup</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/04_USER_LOGIN.html">
+      <strong>User Login</strong>
+      <span>Normal users log in here.</span>
+      <code>/login</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/05_FORGOT_PASSWORD_OTP.html">
+      <strong>Forgot Password / Gmail OTP</strong>
+      <span>Password-reset flow starts here.</span>
+      <code>/forgot-password</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/06_MOVIE_DETAILS.html">
+      <strong>Movie Details</strong>
+      <span>Opens a movie details page using the built-in Surprise Me route.</span>
+      <code>/surprise</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/07_COMMENTS_RATING_FAVORITE.html">
+      <strong>Comments / Rating / Favourite</strong>
+      <span>Opens a movie page where interaction controls are available.</span>
+      <code>/surprise#community</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/08_WATCH_STREAM.html">
+      <strong>Watch / Stream</strong>
+      <span>Choose a movie and press Watch; login/subscription/age rules are applied by the app.</span>
+      <code>/browse</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/09_LIBRARY_FAVORITES_CART.html">
+      <strong>My Library / Favourites / Cart</strong>
+      <span>Requires a user login.</span>
+      <code>/library</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/10_SUBSCRIPTION.html">
+      <strong>Subscription</strong>
+      <span>Premium subscription interface; requires user login.</span>
+      <code>/subscribe</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/11_CINEMA_TICKETS.html">
+      <strong>Cinema Tickets</strong>
+      <span>Cinema showtimes and ticket booking; requires user login.</span>
+      <code>/tickets</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/12_AGE_18_VERIFICATION.html">
+      <strong>18+ Age Verification</strong>
+      <span>Requires a user login.</span>
+      <code>/age-check?next=/</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/13_ADMIN_LOGIN.html">
+      <strong>Admin Login</strong>
+      <span>Only admin accounts can enter the admin dashboard.</span>
+      <code>/admin/login</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/14_ADMIN_DASHBOARD.html">
+      <strong>Admin Dashboard</strong>
+      <span>Requires admin login.</span>
+      <code>/admin</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/15_ADMIN_ADD_MOVIE.html">
+      <strong>Admin - Add Movie</strong>
+      <span>Requires admin login.</span>
+      <code>/admin/movies/new</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/16_SURPRISE_ME.html">
+      <strong>Surprise Me</strong>
+      <span>Unique discovery feature.</span>
+      <code>/surprise</code>
+    </a>
+    <a class="card" href="PROJECT_PORTIONS/17_HEALTH_CHECK.html">
+      <strong>Server Health Check</strong>
+      <span>Shows whether the Node.js server is running.</span>
+      <code>/health</code>
+    </a>
+</div>
+</main>
+</body>
+</html>

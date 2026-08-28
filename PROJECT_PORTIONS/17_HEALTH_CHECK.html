@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Server Health Check - Movie Explorer</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0c0f14;color:#fff;margin:0;display:grid;place-items:center;min-height:100vh}
+.card{width:min(680px,90%);background:#151a22;border:1px solid #2b3340;border-radius:18px;padding:30px;box-shadow:0 20px 70px rgba(0,0,0,.35)}
+h1{margin:0 0 10px} p{color:#b9c2cf;line-height:1.6} a{display:inline-block;margin-top:10px;padding:12px 18px;background:#fff;color:#111;text-decoration:none;border-radius:10px;font-weight:700}
+code{color:#8ed0ff} .small{font-size:13px}
+</style>
+<script>
+setTimeout(function(){ window.location.href="http://localhost:3000/health"; }, 250);
+</script>
+</head>
+<body>
+<div class="card">
+<h1>Server Health Check</h1>
+<p>Opening the live Movie Explorer interface:</p>
+<p><code>http://localhost:3000/health</code></p>
+<p>Shows whether the Node.js server is running.</p>
+<a href="http://localhost:3000/health">Open now</a>
+<p class="small">Movie Explorer must be running on localhost:3000. If this section requires login/admin access, the website may redirect you to the correct login page first.</p>
+</div>
+</body>
+</html>

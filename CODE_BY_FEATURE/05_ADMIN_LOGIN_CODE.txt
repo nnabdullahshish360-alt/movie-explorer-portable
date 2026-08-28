@@ -1,0 +1,32 @@
+MOVIE EXPLORER — ADMIN LOGIN
+============================================================
+
+LIVE ROUTE
+----------
+http://localhost:3000/admin/login
+
+ACTUAL PROJECT FILES
+--------------------
+Interface/View: views/auth/admin-login.ejs
+Backend Logic:  server.js (lines 101-106)
+Shared Styling: public/css/style.css
+Browser JS:     public/js/app.js
+
+IMPORTANT
+---------
+This is a READABLE REFERENCE COPY for presentation/study.
+The actual working source remains in the original files listed above.
+
+BACKEND ROUTE / LOGIC
+---------------------
+app.get('/admin/login',(req,res)=>res.render('auth/admin-login',{title:'Admin login'}));
+app.post('/admin/login',(req,res)=>{
+  const db=dbx.read(); const user=db.users.find(u=>u.email===String(req.body.email||'').toLowerCase()&&u.role==='admin');
+  if(!user||!bcrypt.compareSync(req.body.password||'',user.passwordHash)){flash(req,'error','Invalid admin credentials.');return res.redirect('/admin/login');}
+  req.session.user={id:user.id,name:user.name,email:user.email,role:user.role,ageVerified:true,subscription:'premium'};res.redirect('/admin');
+});
+
+INTERFACE / EJS VIEW
+--------------------
+<%- include('../partials/head') %><%- include('../partials/nav') %><main class="auth"><form class="auth-card form" method="post"><div class="eyebrow">Restricted portal</div><h1>Admin login</h1><p class="muted">Normal user accounts cannot authenticate here.</p><label>Admin email<input class="input" name="email" type="email" required></label><label>Password<input class="input" name="password" type="password" required></label><button class="btn primary">Enter admin panel</button><a class="muted" href="/forgot-password">Reset admin password with email OTP</a></form></main><%- include('../partials/footer') %>
+

@@ -1,0 +1,26 @@
+{
+  "name": "movie-explorer",
+  "version": "1.0.0",
+  "description": "Full-stack movie discovery, streaming, tickets and admin demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "reset-admin": "node scripts/reset-admin.js",
+    "setup-env": "node scripts/setup-env.js",
+    "public": "node scripts/start-public.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.1",
+    "express-session": "^1.18.1",
+    "jsdom": "^25.0.1",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.16"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

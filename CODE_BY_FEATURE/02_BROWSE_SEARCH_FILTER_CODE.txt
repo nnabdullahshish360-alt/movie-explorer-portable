@@ -1,0 +1,35 @@
+MOVIE EXPLORER — BROWSE / SEARCH / FILTER
+============================================================
+
+LIVE ROUTE
+----------
+http://localhost:3000/browse
+
+ACTUAL PROJECT FILES
+--------------------
+Interface/View: views/browse.ejs
+Backend Logic:  server.js (lines 59-68)
+Shared Styling: public/css/style.css
+Browser JS:     public/js/app.js
+
+IMPORTANT
+---------
+This is a READABLE REFERENCE COPY for presentation/study.
+The actual working source remains in the original files listed above.
+
+BACKEND ROUTE / LOGIC
+---------------------
+app.get('/browse',(req,res)=>{
+  const db=dbx.read(); const {q='',category='',language='',sort='rating'}=req.query;
+  let movies=db.movies.filter(m=>!q||(`${m.title} ${m.description} ${m.genres.join(' ')}`).toLowerCase().includes(q.toLowerCase()));
+  if(category)movies=movies.filter(m=>m.category===category||m.genres.includes(category));
+  if(language)movies=movies.filter(m=>m.language===language);
+  movies=movies.map(m=>enriched(db,m));
+  if(sort==='year')movies.sort((a,b)=>b.year-a.year);else if(sort==='title')movies.sort((a,b)=>a.title.localeCompare(b.title));else movies.sort((a,b)=>(b.userRating||b.worldwideRating)-(a.userRating||a.worldwideRating));
+  res.render('browse',{title:'Browse',movies,q,category,language,sort,categories:[...new Set(db.movies.flatMap(m=>[m.category,...m.genres]))],languages:[...new Set(db.movies.map(m=>m.language))]});
+});
+
+INTERFACE / EJS VIEW
+--------------------
+<%- include('partials/head') %><%- include('partials/nav') %><main class="container section"><div class="eyebrow">Catalog</div><h1>Find your next movie</h1><form class="searchbar"><input class="input" name="q" value="<%= q %>" placeholder="Search titles, genres, keywords..."><select class="input" name="category"><option value="">All categories</option><% categories.forEach(x=>{ %><option <%= category===x?'selected':'' %>><%= x %></option><%})%></select><select class="input" name="language"><option value="">All languages</option><% languages.forEach(x=>{ %><option <%= language===x?'selected':'' %>><%= x %></option><%})%></select><select class="input" name="sort"><option value="rating" <%=sort==='rating'?'selected':''%>>Top rated</option><option value="year" <%=sort==='year'?'selected':''%>>Newest</option><option value="title" <%=sort==='title'?'selected':''%>>A–Z</option></select><button class="btn primary">Search</button></form><div class="grid"><% movies.forEach(m=>{ %><a class="card" href="/movie/<%= m.id %>" <%= m.ageRating==='18+'?'data-age18':'' %>><img class="poster" src="<%= m.poster %>"><div class="card-body"><div class="pills"><%if(m.isLive){%><span class="badge live">LIVE</span><%}%><%if(m.premium){%><span class="badge premium">PREMIUM</span><%}%></div><h3><%= m.title %></h3><div class="card-row"><span><%= m.language %> · <%= m.year %></span><span>★ <%= (m.userRating||m.worldwideRating).toFixed(1) %></span></div></div></a><%})%></div><% if(!movies.length){%><div class="empty">No movies matched those filters.</div><%}%></main><%- include('partials/footer') %>
+

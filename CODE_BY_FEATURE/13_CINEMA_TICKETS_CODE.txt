@@ -1,0 +1,28 @@
+MOVIE EXPLORER — CINEMA TICKETS
+============================================================
+
+LIVE ROUTE
+----------
+http://localhost:3000/tickets
+
+ACTUAL PROJECT FILES
+--------------------
+Interface/View: views/tickets.ejs
+Backend Logic:  server.js (lines 136-137)
+Shared Styling: public/css/style.css
+Browser JS:     public/js/app.js
+
+IMPORTANT
+---------
+This is a READABLE REFERENCE COPY for presentation/study.
+The actual working source remains in the original files listed above.
+
+BACKEND ROUTE / LOGIC
+---------------------
+app.get('/tickets',requireUser,(req,res)=>{const db=dbx.read();const shows=db.showtimes.map(s=>({...s,movie:db.movies.find(m=>m.id===s.movieId)}));res.render('tickets',{title:'Cinema tickets',shows});});
+app.post('/tickets/buy',requireUser,(req,res)=>{const qty=Math.max(1,Math.min(10,Number(req.body.qty)||1));const db=dbx.read();const show=db.showtimes.find(s=>s.id===req.body.showtimeId);if(!show){flash(req,'error','Showtime unavailable.');return res.redirect('/tickets');}db.tickets.push({id:dbx.id(),userId:req.session.user.id,showtimeId:show.id,qty,total:qty*show.price,status:'demo-paid',bookingCode:'MX-'+Math.random().toString(36).slice(2,8).toUpperCase(),createdAt:dbx.now()});dbx.write(db);flash(req,'success','Ticket booked. Demo payment successful.');res.redirect('/library');});
+
+INTERFACE / EJS VIEW
+--------------------
+<%- include('partials/head') %><%- include('partials/nav') %><main class="container section"><div class="eyebrow">Cinema</div><h1>Book movie tickets</h1><p class="muted">Admin-created cinema listings appear here. Payment is simulated in this demo.</p><div class="two-col"><section><%shows.forEach(s=>{%><div class="panel" style="margin-bottom:14px"><h2><%=s.movie?.title||'Movie'%></h2><p><b><%=s.cinema%></b> · <%=s.location%></p><p class="muted"><%=new Date(s.startsAt).toLocaleString()%> · ৳<%=s.price%> per seat</p><form class="actions" action="/tickets/buy" method="post"><input type="hidden" name="showtimeId" value="<%=s.id%>"><input class="input" style="max-width:100px" name="qty" type="number" min="1" max="10" value="1"><button class="btn primary">Buy ticket</button></form></div><%})%><%if(!shows.length){%><div class="empty">No showtimes yet. Admin can add them from the dashboard.</div><%}%></section><aside class="panel"><h2>Smart ticket feature</h2><p class="muted">The UI can later recommend the closest cinema, preferred language, seat type, and best showtime from user history.</p></aside></div></main><%- include('partials/footer') %>
+
